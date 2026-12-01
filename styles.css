@@ -384,7 +384,7 @@ ul, ol, dl { margin: 0; padding: 0; }
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 0.35rem 1.05rem 1.15rem 0.35rem;
+  padding: 0.55rem;
   overflow: visible;
 }
 
@@ -392,28 +392,25 @@ ul, ol, dl { margin: 0; padding: 0; }
   margin: 0;
   position: relative;
   display: block;
-  width: 100%;
-  max-width: 16.5rem;
-  overflow: visible;
+  width: min(100%, 17.5rem);
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 2px var(--accent),
+    0 0 0 6px var(--bg),
+    0 16px 36px rgba(8, 4, 16, 0.42),
+    0 0 28px rgba(255, 122, 26, 0.16);
 }
 
 .hero-portrait img {
   width: 100%;
-  aspect-ratio: 4 / 5;
+  height: 100%;
+  aspect-ratio: 1 / 1;
   object-fit: cover;
-  object-position: 50% 20%;
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-}
-
-.hero-portrait figure::after {
-  content: "";
-  position: absolute;
-  inset: 0.7rem -0.7rem -0.7rem 0.7rem;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  z-index: 0;
-  pointer-events: none;
+  object-position: center;
+  border-radius: 50%;
+  display: block;
 }
 
 /* Stats */
@@ -621,6 +618,67 @@ ul, ol, dl { margin: 0; padding: 0; }
 
 .contact-list a:hover { color: var(--accent-bright); }
 
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.85rem;
+}
+
+.social-links a,
+.contact-list .social-links a {
+  width: 2.65rem;
+  height: 2.65rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--bg-raised);
+  color: var(--cream);
+  text-decoration: none;
+  font-size: 0;
+  box-shadow: none;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.social-links a:hover,
+.contact-list .social-links a:hover {
+  background: rgba(255, 122, 26, 0.14);
+  border-color: var(--accent);
+  color: var(--accent-bright);
+  transform: translateY(-1px);
+}
+
+.social-links svg {
+  width: 1.15rem;
+  height: 1.15rem;
+  display: block;
+}
+
+.contact-socials .social-links {
+  margin-top: 0.45rem;
+}
+
+@media (min-width: 800px) {
+  .contact-socials {
+    grid-column: 1 / -1;
+  }
+}
+
 /* Footer */
 .site-footer {
   width: min(var(--max), 100%);
@@ -684,21 +742,16 @@ ul, ol, dl { margin: 0; padding: 0; }
   }
 
   .hero-portrait {
-    align-self: stretch;
+    align-self: center;
     display: flex;
     align-items: center;
     justify-content: flex-end;
-    padding: 0.5rem 1.1rem 1.2rem 0.4rem;
+    padding: 0.7rem;
   }
 
   .hero-portrait figure {
-    max-width: none;
-  }
-
-  .hero-portrait img {
-    margin: 0;
-    max-height: 30.5rem;
-    width: 100%;
+    width: min(100%, 24rem);
+    max-width: 24rem;
   }
 
   .hero-actions { align-self: start; }
