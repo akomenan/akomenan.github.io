@@ -813,3 +813,22 @@ ul, ol, dl { margin: 0; padding: 0; }
     grid-column: 1 / -1;
   }
 }
+
+/* Deux boutons CV */
+.cv-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.75rem;
+}
+.cv-links .btn { margin-top: 0; }
+.btn { max-width: 100%; }
+@media (min-width: 800px) {
+  .site-nav { flex-wrap: wrap; justify-content: flex-end; row-gap: 0.5rem; }
+  .site-nav .cv-links { margin-top: 0; }
+  .site-nav .cv-links .btn {
+    font-size: 0.62rem;
+    padding: 0.5rem 0.75rem;
+    min-height: 2.5rem;
+  }
+}
